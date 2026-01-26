@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+    
     <title>Startseite</title>
     <link rel="stylesheet" href="styles.css">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -22,14 +26,51 @@
 <body>
 
     <!-- Navigation -->
-    <header class="z-50">
-        <nav class="container mx-auto flex items-center justify-center h-16 top-7">
-            <div class="nav-pill">
+    <header class="z-50 mx-auto">
+        <nav class="md:container mx-auto flex items-center justify-center h-16 top-7 ">
+            <div class="nav-pill px-2 md:px-1w-full gap-2 md:gap-0">
             <a href="#home" class="nav-item">HOME</a>
             <a href="#intro" class="nav-item">ABOUT</a>
             <a href="#projects" class="nav-item">WORK</a>
             <a href="#contact" class="nav-item">CONTACT</a>
+
+            <div class="absolut profile-card-wrapper m-0 p-0 px-0.5 md:hidden" id="profile-card-wrapper">
+              <div class="user-profile-card m-0 p-0">
+                <!-- Profile Content -->
+                <div class="flex items-center gap-4 w-full">
+                  <div class="relative">
+                    <img src="assets/img_jonah.png" alt="Jonah Zorn" class="w-10 h-10 rounded-full object-cover border-2 border-white shadow-md">
+                    <!-- Pulsing Status Dot -->
+                    <div class="status-dot scale-75"></div>
+                  </div>
+                </div>
             </div>
+
+              <!-- Dropdown Menu - OUTSIDE the card for proper hover -->
+              <div class="profile-dropdown">
+                <button onclick="copyEmail(this)" id="email-copy-btn" class="dropdown-item">
+                  <svg id="email-icon-copy" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                  </svg>
+                  <svg id="email-icon-check" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                  <div class="flex flex-col items-start">
+                    <span id="email-text" class="text-sm">Email</span>
+                    <span id="email-text" class="text-xs text-gray-400">moin@jonahzorn.de</span>
+                  </div>
+
+                </button>
+                <a href="https://www.linkedin.com/in/jonah-zorn-9b029122b/" target="_blank" class="dropdown-item">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"></path>
+                  </svg>
+                  <span class="text-sm">LinkedIn</span>
+                </a>
+              </div>
+        </div>
+            </div>
+            
         </nav>
     </header>
 
@@ -50,10 +91,10 @@
 
   <main>
     <!-- Hero Section -->
-    <section id="home" class="container mx-auto min-h-[100vh] flex items-center py-[calc(var(--spacing-xl)*1.5)] relative flex flex-col justify-center">
+    <section id="home" class="container mx-auto min-h-[90vh] md:min-h-[100vh] flex items-center py-[calc(var(--spacing-xl)*1.5)] relative flex-col justify-center">
       
         <!-- User Account Profile - Top Right --------->
-      <div class="absolute top-6 right-0 z-10">
+      <div class="absolute top-6 right-3 md:right-0 z-[60] hidden md:block">
         <div class="profile-card-wrapper" id="profile-card-wrapper">
           <div class="user-profile-card">
             <!-- Profile Content -->
@@ -63,61 +104,96 @@
                 <!-- Pulsing Status Dot -->
                 <div class="status-dot"></div>
               </div>
-              <div class="flex-col text-left flex-1 pr-5 hidden sm:flex">
+              <div class="flex-col text-left flex-1 hidden sm:flex">
                 <span class="font-normal text-sm text-gray-900">Jonah Zorn</span>
                 <span class="text-xs text-gray-400">Digital Creative</span>
               </div>
+              <!-- Dropdown Icon -->
+              <svg class="dropdown-chevron w-4 h-4 hidden md:block text-gray-400 transition-transform duration-300 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
             </div>
+          </div>
 
-            <!-- Dropdown Menu - INSIDE the card for proper hover -->
-            <div class="profile-dropdown">
-              <a href="mailto:moin@jonahzorn.de" class="dropdown-item">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"></path>
-                </svg>
-                <span>Mail</span>
-              </a>
-              <a href="#" class="dropdown-item">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"></path>
-                </svg>
-                <span>LinkedIn</span>
-              </a>
-            </div>
+          <!-- Dropdown Menu - OUTSIDE the card for proper hover -->
+          <div class="profile-dropdown">
+            <button onclick="copyEmail(this)" id="email-copy-btn" class="dropdown-item">
+              <svg id="email-icon-copy" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+              <svg id="email-icon-check" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <div class="flex flex-col items-start">
+                <span id="email-text" class="text-sm">Email</span>
+                <span id="email-text" class="text-xs text-gray-400">moin@jonahzorn.de</span>
+              </div>
+
+            </button>
+            <a href="https://www.linkedin.com/in/jonah-zorn-9b029122b/" target="_blank" class="dropdown-item">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"></path>
+              </svg>
+              <span class="text-sm">LinkedIn</span>
+            </a>
           </div>
         </div>
       </div>
       
       <!-- Text Mid --------------------------->
-      <div class="w-full text-center">
-        <h1 class="text-8xl lg:text-[12rem]  leading-[0.95] Editorial-New ui-text-base">Digital <br>Creative</h1>
-        <p class="mt-4 md:mt-5 text-md 2xl:text-[1.4rem] ui-text-dimmed font-light">Jonah Zorn – based in Kiel, Germany.</p>
+      <div class="w-full flex flex-col justify-center items-center">
+        <svg width="auto" height="auto" viewBox="0 0 2586 1412" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full xl:3xl max-w-4xl px-4 md:px-28 pb-6">
+          <path d="M2565.82 1227.01H2585.06C2568.22 1356.07 2513.71 1411.39 2438.36 1411.39C2347.77 1411.39 2290.85 1325.61 2290.85 1193.34C2290.85 1066.68 2346.97 959.254 2442.36 959.254C2536.16 959.254 2580.25 1047.44 2580.25 1164.48H2368.61V1166.08C2368.61 1275.1 2402.28 1352.06 2468.82 1352.06C2504.89 1352.06 2546.58 1324.01 2565.82 1227.01ZM2442.36 992.923C2394.26 992.923 2374.22 1051.44 2369.41 1131.61H2503.29C2503.29 1054.65 2489.66 992.923 2442.36 992.923Z" fill="#1B1C21"/>
+          <path d="M2133.55 1287.93L2204.9 1053.05C2220.13 1003.34 2220.93 992.923 2168.03 992.923V973.684H2306.71V992.923C2269.83 992.923 2254.6 1003.34 2239.37 1053.05L2130.35 1404.97H2087.06L1978.03 1053.05C1962.8 1003.34 1948.37 992.923 1914.7 992.923V973.684H2100.69V992.923C2046.98 992.923 2046.98 1003.34 2061.41 1053.05L2128.74 1287.93H2133.55Z" fill="#1B1C21"/>
+          <path d="M1835.24 880.693C1804.78 880.693 1783.13 859.85 1783.13 831.792C1783.13 802.933 1804.78 782.09 1835.24 782.09C1864.9 782.09 1886.55 802.933 1886.55 831.792C1886.55 859.85 1864.9 880.693 1835.24 880.693ZM1880.13 969.676V1315.99C1880.13 1367.3 1888.15 1379.32 1937.05 1379.32V1398.56H1746.26V1379.32C1795.16 1379.32 1803.18 1367.3 1803.18 1315.99V1069.08C1803.18 1015.37 1802.37 1004.15 1755.88 1023.39L1748.66 1004.95L1866.51 957.651L1880.13 969.676Z" fill="#1B1C21"/>
+          <path d="M1705.41 1218.99H1727.85C1727.85 1344.04 1703 1411.38 1624.44 1411.38C1561.91 1411.38 1529.05 1373.71 1529.05 1261.47V1006.55H1472.93V976.888C1531.45 975.285 1568.33 931.996 1576.34 856.641H1605.2V973.682H1701.4V1006.55H1606.81V1240.63C1606.81 1311.98 1614.02 1359.28 1651.7 1359.28C1687.77 1359.28 1705.41 1314.38 1705.41 1218.99Z" fill="#1B1C21"/>
+          <path d="M1469.58 1307.97H1488.02C1485.62 1368.9 1466.38 1411.39 1413.47 1411.39C1367.77 1411.39 1340.52 1380.92 1340.52 1306.37V1291.94C1322.08 1367.3 1279.59 1411.39 1221.87 1411.39C1164.96 1411.39 1132.89 1368.9 1132.89 1316.79C1132.89 1215.78 1249.13 1170.89 1340.52 1130.01V1083.51C1340.52 1014.57 1318.07 990.519 1278.79 990.519C1247.53 990.519 1225.08 1006.55 1225.08 1033.01C1225.08 1051.44 1236.3 1061.87 1236.3 1080.3C1236.3 1101.95 1222.68 1117.18 1197.02 1117.18C1168.16 1117.18 1152.93 1097.14 1152.93 1067.48C1152.93 1008.16 1210.65 958.453 1291.62 958.453C1369.38 958.453 1417.48 1002.54 1417.48 1089.12V1325.61C1417.48 1364.89 1425.49 1374.51 1438.32 1374.51C1455.15 1374.51 1467.98 1358.48 1469.58 1307.97ZM1253.14 1350.46C1285.2 1350.46 1319.68 1320.8 1340.52 1251.06V1156.46C1275.58 1190.13 1209.85 1228.61 1209.85 1295.15C1209.85 1328.82 1225.08 1350.46 1253.14 1350.46Z" fill="#1B1C21"/>
+          <path d="M1079.32 1227.01H1098.56C1081.72 1356.07 1027.21 1411.39 951.855 1411.39C861.269 1411.39 804.352 1325.61 804.352 1193.34C804.352 1066.68 860.467 959.254 955.864 959.254C1049.66 959.254 1093.75 1047.44 1093.75 1164.48H882.112V1166.08C882.112 1275.1 915.781 1352.06 982.318 1352.06C1018.39 1352.06 1060.08 1324.01 1079.32 1227.01ZM955.864 992.923C907.765 992.923 887.723 1051.44 882.913 1131.61H1016.79C1016.79 1054.65 1003.16 992.923 955.864 992.923Z" fill="#1B1C21"/>
+          <path d="M748.234 959.256C776.292 959.256 791.524 975.289 791.524 1001.74C791.524 1033.01 773.086 1053.05 752.243 1053.05C737.813 1053.05 731.4 1047.44 720.978 1036.21C710.557 1025.79 706.549 1022.59 696.929 1022.59C678.491 1022.59 656.846 1049.04 640.012 1097.94V1311.18C640.012 1365.69 652.036 1378.52 724.987 1378.52V1398.56H508.541V1379.32C555.037 1379.32 563.053 1367.3 563.053 1315.99V1069.08C563.053 1015.37 563.053 1004.15 514.954 1024.19L506.938 1005.75L571.07 980.099L625.582 957.652L640.012 969.677V1046.64H642.417C664.863 1004.15 704.144 959.256 748.234 959.256Z" fill="#1B1C21"/>
+          <path d="M0 1083.51C0 890.311 104.215 744.41 259.735 744.41C311.041 744.41 354.33 758.84 391.206 794.113C403.231 805.336 412.85 802.129 414.454 786.898L418.462 751.625H436.9L448.925 978.492H430.487C408.04 851.831 359.14 779.683 274.165 779.683C161.934 779.683 97.8014 905.542 97.8014 1073.09C97.8014 1241.43 163.537 1364.09 274.165 1364.09C371.966 1364.09 430.487 1267.09 447.321 1138.02H470.569C455.338 1305.57 383.991 1411.38 247.71 1411.38C88.9833 1411.38 0 1266.29 0 1083.51Z" fill="#1B1C21"/>
+          <path d="M2268.13 11.2231V577.989C2268.13 629.294 2275.34 641.319 2324.25 641.319V660.558H2133.45V641.319C2182.35 641.319 2190.37 629.294 2190.37 577.989V114.636C2190.37 63.3302 2190.37 52.9088 2142.27 76.9583L2134.25 59.322L2256.11 0L2268.13 11.2231Z" fill="#1B1C21"/>
+          <path d="M2109.59 569.972H2128.03C2125.62 630.897 2106.38 673.384 2053.48 673.384C2007.78 673.384 1980.53 642.922 1980.53 568.369V553.939C1962.09 629.294 1919.6 673.384 1861.88 673.384C1804.96 673.384 1772.9 630.897 1772.9 578.79C1772.9 477.782 1889.14 432.89 1980.53 392.006V345.51C1980.53 276.568 1958.08 252.519 1918.8 252.519C1887.53 252.519 1865.09 268.552 1865.09 295.006C1865.09 313.444 1876.31 323.866 1876.31 342.304C1876.31 363.948 1862.68 379.18 1837.03 379.18C1808.17 379.18 1792.94 359.138 1792.94 329.477C1792.94 270.155 1850.66 220.453 1931.62 220.453C2009.38 220.453 2057.48 264.544 2057.48 351.122V587.608C2057.48 626.889 2065.5 636.509 2078.33 636.509C2095.16 636.509 2107.99 620.476 2109.59 569.972ZM1893.15 612.459C1925.21 612.459 1959.68 582.798 1980.53 513.055V418.46C1915.59 452.13 1849.86 490.609 1849.86 557.145C1849.86 590.815 1865.09 612.459 1893.15 612.459Z" fill="#1B1C21"/>
+          <path d="M1723.42 480.99H1745.86C1745.86 606.047 1721.01 673.385 1642.45 673.385C1579.92 673.385 1547.05 635.708 1547.05 523.477V268.553H1490.94V238.892C1549.46 237.289 1586.33 194 1594.35 118.645H1623.21V235.685H1719.41V268.553H1624.81V502.634C1624.81 573.981 1632.03 621.278 1669.71 621.278C1705.78 621.278 1723.42 576.386 1723.42 480.99Z" fill="#1B1C21"/>
+          <path d="M1376.08 142.693C1345.61 142.693 1323.97 121.85 1323.97 93.7921C1323.97 64.9327 1345.61 44.0898 1376.08 44.0898C1405.74 44.0898 1427.38 64.9327 1427.38 93.7921C1427.38 121.85 1405.74 142.693 1376.08 142.693ZM1420.97 231.676V577.988C1420.97 629.293 1428.99 641.318 1477.89 641.318V660.558H1287.09V641.318C1335.99 641.318 1344.01 629.293 1344.01 577.988V331.08C1344.01 277.37 1343.21 266.147 1296.71 285.386L1289.5 266.948L1407.34 219.651L1420.97 231.676Z" fill="#1B1C21"/>
+          <path d="M1066.34 596.427H1159.34C1242.71 596.427 1280.38 620.476 1280.38 681.401C1280.38 770.384 1184.19 849.748 1049.51 849.748C963.733 849.748 889.18 818.483 889.18 752.748C889.18 707.054 922.849 676.592 973.353 654.145C940.485 641.319 926.056 618.873 926.056 591.617C926.056 554.741 951.708 528.287 987.782 505.84C948.502 479.386 926.056 433.692 926.056 378.378C926.056 288.594 983.774 222.057 1075.96 222.057C1106.43 222.057 1132.88 229.272 1155.33 242.9C1187.39 224.462 1221.86 216.445 1246.71 216.445C1269.96 216.445 1276.38 227.668 1276.38 240.495C1276.38 255.726 1266.76 267.751 1247.52 267.751C1217.05 267.751 1195.41 251.718 1172.16 254.924C1204.23 282.18 1222.67 323.866 1222.67 375.973C1222.67 467.361 1164.95 530.692 1075.16 530.692C1050.31 530.692 1027.86 525.882 1008.63 517.063C992.592 529.89 982.171 542.716 982.171 558.749C982.171 579.592 988.584 596.427 1066.34 596.427ZM1065.54 252.52C1021.45 252.52 1004.62 299.817 1004.62 350.321C1004.62 417.659 1026.26 499.427 1084.78 499.427C1126.47 499.427 1144.91 459.345 1144.91 405.634C1144.91 335.891 1120.86 252.52 1065.54 252.52ZM1068.75 801.649C1170.56 801.649 1235.49 751.145 1235.49 706.253C1235.49 674.988 1213.85 667.773 1156.93 667.773H1057.53C1035.08 667.773 1015.84 666.17 999.807 662.162C972.551 683.806 953.312 707.856 953.312 733.509C953.312 767.178 984.576 801.649 1068.75 801.649Z" fill="#1B1C21"/>
+          <path d="M779.131 142.693C748.669 142.693 727.024 121.85 727.024 93.7921C727.024 64.9327 748.669 44.0898 779.131 44.0898C808.792 44.0898 830.437 64.9327 830.437 93.7921C830.437 121.85 808.792 142.693 779.131 142.693ZM824.024 231.676V577.988C824.024 629.293 832.04 641.318 880.941 641.318V660.558H690.148V641.318C739.049 641.318 747.065 629.293 747.065 577.988V331.08C747.065 277.37 746.264 266.147 699.768 285.386L692.553 266.948L810.396 219.651L824.024 231.676Z" fill="#1B1C21"/>
+          <path d="M340.368 660.557H101.477V641.318C176.03 641.318 186.451 626.888 186.451 577.987V101.808C186.451 52.9075 176.03 38.4778 101.477 38.4778V19.2383H332.351C500.697 19.2383 652.209 119.444 652.209 343.104C652.209 557.946 511.921 660.557 340.368 660.557ZM330.748 627.689C483.863 627.689 557.615 506.641 557.615 348.716C557.615 165.138 457.408 52.1058 331.55 52.1058C313.913 52.1058 298.682 54.5108 292.269 56.9158C281.847 59.3207 277.038 66.5355 277.038 77.7586V593.219C277.038 619.673 295.475 627.689 330.748 627.689Z" fill="#1B1C21"/>
+        </svg>
+        <p class="mt-4 md:mt-5 text-md 2xl:text-[1.4rem] ui-text-dimmed font-light ">Jonah Zorn – based in Kiel, Germany.</p>
       </div>
 
       <!-- Skills Labels Row -->
-      <div class="flex flex-wrap gap-2 md:gap-3 justify-center mt-12 z-50">
+      <div class="flex flex-wrap gap-2  justify-center mt-12 z-50">
         <!-- Label 1 - Pink/Red -->
-        <div class="flex items-center gap-2 md:gap-3 px-4 md:px-6 py-2 md:py-3 rounded-full bg-gradient-to-r from-red-300 to-red-400 hover:scale-105 transition-transform duration-200">
-          <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#111827" class="w-3 h-3 md:w-4 md:h-4 2xl:w-5 2xl:h-5 flex-shrink-0"><path d="M40-40v-213h79v-454H40v-213h213v79h454v-79h213v213h-79v454h79v213H707v-79H253v79H40Zm213-139h454v-74h74v-454h-74v-74H253v74h-74v454h74v74Zm54-127 149-392h47l150 392h-51l-40-108H403l-40 108h-56Zm110-154h126l-60-166h-7l-59 166ZM100-767h93v-93h-93v93Zm667 0h93v-93h-93v93Zm0 667h93v-93h-93v93Zm-667 0h93v-93h-93v93Zm93-667Zm574 0Zm0 574Zm-574 0Z"/></svg>
-          <span class="text-xs md:text-sm font-medium text-gray-900 uppercase tracking-wide">GRAPHIC DESIGN</span>
+        <div class="flex items-center gap-2 px-4 md:px-5 py-2.5 md:py-3 rounded-xl bg-gradient-to-b from-red-400 to-red-500 transition-all duration-200 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-lg cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="white" class="w-4 h-4 md:w-[18px] md:h-[18px] flex-shrink-0 transition-transform duration-200 group-hover:scale-110">
+            <path d="M40-40v-213h79v-454H40v-213h213v79h454v-79h213v213h-79v454h79v213H707v-79H253v79H40Zm213-139h454v-74h74v-454h-74v-74H253v74h-74v454h74v74Zm54-127 149-392h47l150 392h-51l-40-108H403l-40 108h-56Zm110-154h126l-60-166h-7l-59 166ZM100-767h93v-93h-93v93Zm667 0h93v-93h-93v93Zm0 667h93v-93h-93v93Zm-667 0h93v-93h-93v93Zm93-667Zm574 0Zm0 574Zm-574 0Z"/>
+          </svg>
+          <span class="text-xs md:text-sm font-regular text-white tracking-wide">Graphic Design</span>
         </div>
         
         <!-- Label 2 - Yellow -->
-        <div class="flex items-center gap-2 md:gap-3 px-4 md:px-6 py-2 md:py-3 rounded-full bg-gradient-to-r from-yellow-300 to-yellow-400 hover:scale-105 transition-transform duration-200">
-          <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#111827" class="w-3 h-3 md:w-4 md:h-4 2xl:w-5 2xl:h-5 flex-shrink-0"><path d="M501-540ZM80-160v-60h421v60H80Zm100-120q-24 0-42-18t-18-42v-400q0-24 18-42t42-18h600q24 0 42 18t18 42H180v400h321v60H180Zm640 60v-400H621v400h199Zm-214 60q-18 0-31.5-13.5T561-205v-430q0-18 13.5-31.5T606-680h229q18 0 31.5 13.5T880-635v430q0 18-13.5 31.5T835-160H606Zm115-360q12 0 21-9t9-21q0-12-9-21t-21.48-9Q709-580 700-571t-9 21.48q0 11.52 9 20.52t21 9Zm0 100Z"/></svg>
-          <span class="text-xs md:text-sm font-medium text-gray-900 uppercase tracking-wide">UI/UX DESIGN</span>
+        <div class="flex items-center gap-2 px-4 md:px-5 py-2.5 md:py-3 rounded-xl bg-gradient-to-b from-amber-300 to-amber-400 transition-all duration-200 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-lg cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="black" class="w-4 h-4 md:w-[18px] md:h-[18px] flex-shrink-0 text-gray-900 transition-transform duration-200 group-hover:scale-110">
+            <path d="M501-540ZM80-160v-60h421v60H80Zm100-120q-24 0-42-18t-18-42v-400q0-24 18-42t42-18h600q24 0 42 18t18 42H180v400h321v60H180Zm640 60v-400H621v400h199Zm-214 60q-18 0-31.5-13.5T561-205v-430q0-18 13.5-31.5T606-680h229q18 0 31.5 13.5T880-635v430q0 18-13.5 31.5T835-160H606Zm115-360q12 0 21-9t9-21q0-12-9-21t-21.48-9Q709-580 700-571t-9 21.48q0 11.52 9 20.52t21 9Zm0 100Z"/>
+          </svg>
+          <span class="text-xs md:text-sm font-regular text-gray-900 tracking-wide">UI/UX Design</span>
         </div>
         
         <!-- Label 3 - Blue -->
-        <div class="flex items-center gap-2 md:gap-3 px-4 md:px-6 py-2 md:py-3 rounded-full bg-gradient-to-r from-blue-400 to-blue-500 hover:scale-105 transition-transform duration-200">
-          <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#ffffff" class="w-3 h-3 md:w-4 md:h-4 2xl:w-5 2xl:h-5 flex-shrink-0"><path d="M354-80q-56 0-106-20.5T159-160q-38-38-58.5-87.5T80-354q0-80 41.5-146T232-598q20-42 53-75t77-55q32-71 97.5-111.5T607-880q56 0 105.5 20.5T800-800q38 39 59 88t21 105q0 84-38.5 146.5T728-362q-20 44-52.5 76.5T598-232q-32 71-97.5 111.5T354-80Zm0-60q45 0 86.5-19.5T508-211q-63 7-120.5-12.5T286-286q-44-43-63-101t-12-121q-33 26-52 67.5T140-354q0 45 16 84t46 68q30 29 68.5 45.5T354-140Zm126-127q45 0 86-19t69-52q-63 7-120-13.5T415-416q-44-45-64-102.5T339-639q-40 38-56 73.5T267-480q0 44 16 83t46 69q29 29 68 45t83 16Zm131-129q17 0 34.5-3.5T683-411q21-59 7-116.5T631-630q-42-42-105.5-57T408-683q-5 17-7.5 35t-2.5 41q0 42 16 81t46 70q30 32 69 46t82 14Zm143-54q34-29 50-67t16-90q0-43-16-81.5T758-757q-31-31-69.5-47T607-820q-49 0-89 16.5T446-752q63-7 122 13.5T673-673q46 45 67 102.5T754-450ZM609-608Z"/></svg>
-          <span class="text-xs md:text-sm font-medium text-white uppercase tracking-wide">MOTION DESIGN</span>
+        <div class="flex items-center gap-2 px-4 md:px-5 py-2.5 md:py-3 rounded-xl bg-gradient-to-b from-blue-400 to-blue-500 transition-all duration-200 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-lg cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="white" class="w-4 h-4 md:w-[18px] md:h-[18px] flex-shrink-0 transition-transform duration-200 group-hover:scale-110">
+            <path d="M354-80q-56 0-106-20.5T159-160q-38-38-58.5-87.5T80-354q0-80 41.5-146T232-598q20-42 53-75t77-55q32-71 97.5-111.5T607-880q56 0 105.5 20.5T800-800q38 39 59 88t21 105q0 84-38.5 146.5T728-362q-20 44-52.5 76.5T598-232q-32 71-97.5 111.5T354-80Zm0-60q45 0 86.5-19.5T508-211q-63 7-120.5-12.5T286-286q-44-43-63-101t-12-121q-33 26-52 67.5T140-354q0 45 16 84t46 68q30 29 68.5 45.5T354-140Zm126-127q45 0 86-19t69-52q-63 7-120-13.5T415-416q-44-45-64-102.5T339-639q-40 38-56 73.5T267-480q0 44 16 83t46 69q29 29 68 45t83 16Zm131-129q17 0 34.5-3.5T683-411q21-59 7-116.5T631-630q-42-42-105.5-57T408-683q-5 17-7.5 35t-2.5 41q0 42 16 81t46 70q30 32 69 46t82 14Zm143-54q34-29 50-67t16-90q0-43-16-81.5T758-757q-31-31-69.5-47T607-820q-49 0-89 16.5T446-752q63-7 122 13.5T673-673q46 45 67 102.5T754-450ZM609-608Z"/>
+          </svg>
+          <span class="text-xs md:text-sm font-regular text-white tracking-wide">Motion Design</span>
         </div>
         
         <!-- Label 4 - Green -->
-        <div class="flex items-center gap-2 md:gap-3 px-4 md:px-6 py-2 md:py-3 rounded-full bg-gradient-to-r from-green-400 to-green-500 hover:scale-105 transition-transform duration-200">
-          <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#ffffff" class="w-3 h-3 md:w-4 md:h-4 2xl:w-5 2xl:h-5 flex-shrink-0"><path d="M454-602h345q-28-74-89-130.5T571-810L454-602Zm-93 83 174-299q-12-1-27-1.5t-28-.5q-72 0-132 26t-108 72l121 203ZM150-393h237L217-696q-38 45-57.5 100.5T140-480q0 21 2 44t8 43Zm240 242 120-207H162q28 74 88.5 130.5T390-151Zm90 11q72 0 132.5-26T720-238L600-441 425-142q13 1 27.5 1.5t27.5.5Zm264-124q34-42 55-99t21-117q0-22-2-44.5t-7-43.5H574l170 304ZM480-480Zm0 400q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-155.5t86-127Q252-817 325-848.5T480-880q83 0 155.5 31.5t127 86q54.5 54.5 86 127T880-480q0 82-31.5 155t-86 127.5q-54.5 54.5-127 86T480-80Z"/></svg>
-          <span class="text-xs md:text-sm font-medium text-white uppercase tracking-wide">VIDEOGRAPHY</span>
+        <div class="flex items-center gap-2 px-4 md:px-5 py-2.5 md:py-3 rounded-xl bg-gradient-to-b from-green-500 to-green-600 transition-all duration-200 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-lg cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="white" class="w-4 h-4 md:w-[18px] md:h-[18px] flex-shrink-0 transition-transform duration-200 group-hover:scale-110">
+            <path d="M454-602h345q-28-74-89-130.5T571-810L454-602Zm-93 83 174-299q-12-1-27-1.5t-28-.5q-72 0-132 26t-108 72l121 203ZM150-393h237L217-696q-38 45-57.5 100.5T140-480q0 21 2 44t8 43Zm240 242 120-207H162q28 74 88.5 130.5T390-151Zm90 11q72 0 132.5-26T720-238L600-441 425-142q13 1 27.5 1.5t27.5.5Zm264-124q34-42 55-99t21-117q0-22-2-44.5t-7-43.5H574l170 304ZM480-480Zm0 400q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-155.5t86-127Q252-817 325-848.5T480-880q83 0 155.5 31.5t127 86q54.5 54.5 86 127T880-480q0 82-31.5 155t-86 127.5q-54.5 54.5-127 86T480-80Z"/>
+          </svg>
+          <span class="text-xs md:text-sm font-regular text-white tracking-wide">Videography</span>
         </div>
       </div>
 
@@ -143,14 +219,14 @@
               <!-- Controls -->
               <div class="flex items-center justify-between">
                 <!-- Skip Previous -->
-                <button id="btn-prev" class="p-1 hover:bg-gray-50 rounded transition-colors">
+                <button id="btn-prev" class="p-1 rounded transition-colors">
                   <svg class="w-6 h-6 text-gray-600 hover:text-gray-700 hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"></path>
                   </svg>
                 </button>
                 
                 <!-- Play/Pause -->
-                <button id="btn-play" class="p-1.5 bg-gray-100 border border-gray-200 rounded-full transition-colors">
+                <button id="btn-play" class="p-1.5 bg-gray-100 border border-gray-200 rounded-full transition-colors scale-95">
                   <svg id="icon-play" class="w-6 h-6 text-gray-900" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M8 5v14l11-7z"></path>
                   </svg>
@@ -160,7 +236,7 @@
                 </button>
                 
                 <!-- Skip Next -->
-                <button id="btn-next" class="p-1 hover:bg-gray-50 rounded transition-colors">
+                <button id="btn-next" class="p-1 rounded transition-colors">
                   <svg class="w-6 h-6 text-gray-600 hover:text-gray-700 hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M16 18h2V6h-2zm-11-1l8.5-6L5 5z"></path>
                   </svg>
@@ -171,7 +247,7 @@
                   <svg id="icon-muted" class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM12.293 7.293a1 1 0 011.414 0L15 8.586l1.293-1.293a1 1 0 111.414 1.414L16.414 10l1.293 1.293a1 1 0 01-1.414 1.414L15 11.414l-1.293 1.293a1 1 0 01-1.414-1.414L13.586 10l-1.293-1.293a1 1 0 010-1.414z" clip-rule="evenodd"></path>
                   </svg>
-                  <svg id="icon-unmuted" class="w-5 h-5 text-gray-700hidden" fill="currentColor" viewBox="0 0 20 20">
+                  <svg id="icon-unmuted" class="w-5 h-5 text-gray-700 hidden" fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" clip-rule="evenodd"></path>
                   </svg>
                 </button>
@@ -192,9 +268,9 @@
           <h3 class="text-sm font-normal text-gray-900 mb-3 text-left">Next Tasks <span class="text-xs font-extralight text-gray-400">(3)</span></h3>
           
           <!-- Project Cards Container -->
-          <div class="flex-1 space-y-2">
+          <div id="project-cards-container" class="flex-1 space-y-2">
             <!-- Project 1 -->
-            <div class="bg-white p-2 xl:p-3 rounded-lg border border-gray-200 hover:scale-[1.014] hover:shadow-lg hover:shadow-gray-200 transition-all duration-200">
+            <div draggable="true" class="project-card bg-white p-2 xl:p-3 rounded-lg border border-gray-200 hover:scale-[1.014] hover:shadow-lg hover:shadow-gray-200 transition-all duration-200 cursor-move">
               <div class="flex items-center justify-between mb-2">
                 <div class="flex-1 min-w-0">
                   <h4 class="text-xs font-medium text-gray-900 truncate">Design Contest Entry 2026</h4>
@@ -213,11 +289,11 @@
             </div>
 
             <!-- Project 2 -->
-            <div class="bg-white p-2 xl:p-3 rounded-lg border border-gray-200 hover:scale-[1.014] hover:shadow-lg hover:shadow-gray-200 transition-all duration-200">
+            <div draggable="true" class="project-card bg-white p-2 xl:p-3 rounded-lg border border-gray-200 hover:scale-[1.014] hover:shadow-lg hover:shadow-gray-200 transition-all duration-200 cursor-move">
               <div class="flex items-center justify-between mb-2">
                 <div class="flex-1 min-w-0">
-                  <h4 class="text-xs font-medium text-gray-900 truncate">Ui Projekt XY</h4>
-                  <p class="text-[10px] text-gray-400">kick ass</p>
+                  <h4 class="text-xs font-medium text-gray-900 truncate">UI Project</h4>
+                  <p class="text-[10px] text-gray-400">Next Step: Team Meeting</p>
                 </div>
                 <img src="assets/img_jonah.png" alt="Profile" class="w-5 h-5 rounded-full border-2 border-white object-cover">
               </div>
@@ -232,14 +308,18 @@
             </div>
             
             <!-- Project 3 -->
-            <div class="bg-white p-2 xl:p-3 rounded-lg border border-gray-200 hover:scale-[1.014] hover:shadow-lg hover:shadow-gray-200 transition-all duration-200">
+            <div draggable="true" class="project-card bg-white p-2 xl:p-3 rounded-lg border border-gray-200 hover:scale-[1.014] hover:shadow-lg hover:shadow-gray-200 transition-all duration-200 cursor-move">
               <div class="flex items-center justify-between mb-1">
                 <div class="flex-1 min-w-0">
-                  <h4 class="text-xs font-medium text-gray-900 truncate">Your next Project</h4>
-                  <p class="text-[10px] text-gray-400">Get in touch</p>
+                    <h4 class="text-xs font-medium text-gray-900 truncate">Kick Off Meeting</h4>
+                    <p class="text-[10px] text-gray-400">Get in touch for your next project.</p>
                 </div>
                 <div class="flex -space-x-1 ml-2 flex-shrink-0">
-                  <img src="assets/img_jonah.png" alt="Profile 1" class="w-5 h-5 rounded-full border-2 border-white object-cover">
+                  <div class="w-5 h-5 rounded-full border-2 border-white bg-gradient-to-br from-gray-500 to-gray-600 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" class="w-3 h-3">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                    </svg>
+                  </div>
                   <img src="assets/img_jonah.png" alt="Profile 2" class="w-5 h-5 rounded-full border-2 border-white object-cover">
                 </div>
               </div>
@@ -263,7 +343,7 @@
       <!-- Human-Centered Design Card -->
       <div class="aspect-square rounded-2xl flex flex-col items-start justify-between border border-gray-200 p-6  -rotate-3 hover:-rotate-1 hero-effect transition-all duration-300 scale-90" style="background: radial-gradient(circle at top left, white 0%, #f7f7f9 100%);">
         <p class="text-xs text-gray-600 mb-2">Human-Centered Design</p>
-        <div id="counter-value" class="text-5xl font-bold leading-none" style="background: linear-gradient(135deg, #1f2937 0%, #4b5563 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-shadow: 0 4px 12px rgba(0,0,0,0.1);">0%</div>
+        <div id="counter-value" class="text-5xl font-normal leading-none" style="background: linear-gradient(135deg, #1f2937 0%, #4b5563 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-shadow: 0 4px 12px rgba(0,0,0,0.1);">0%</div>
       </div>
 
       <!-- Image Slider -->
@@ -290,43 +370,49 @@
     <!-- Intro Sektion Text -->
     <section id="intro" class="container mx-auto py-[calc(var(--spacing-xl)*1.5)]">
 
-                <!-- Profile Image -->
-                    <div class="flex justify-center">
-                        <div class="relative">
-                            <img src="assets/img_jonah.png" alt="Jonah Zorn" class="w-16 h-16 md:w-24 md:h-24 rounded-full object-cover border-4 border-white shadow-sm">
-                        </div>
-                    </div>
-                    
-                    <!-- Name and Title -->
-                    <div class="text-center mb-3 md:mb-4">
-                        <h3 class="text-lg md:text-xl font-medium text-gray-900 pt-2">Jonah Zorn</h3>
-                        <p class="text-sm md:text-sm text-gray-500">Digital Creative</p>
-                    </div>
-                     </div>
+        <!-- Profile Image -->
+        <div class="flex justify-center">
+            <div class="relative">
+                <img src="assets/img_jonah.png" alt="Jonah Zorn" class="w-16 h-16 md:w-24 md:h-24 rounded-full object-cover border-4 border-white shadow-sm">
+            </div>
+        </div>
+        
+        <!-- Name and Title -->
+        <div class="text-center mb-6">
+            <h3 class="text-xl md:text-2xl font-medium text-gray-900 pt-2">Jonah Zorn</h3>
+            <p class="text-sm md:text-md text-gray-500">UI/UX Designer & Art Director </p>
+        </div>
+          </div>
 
-                     <!-- Info Items -->
-                     <div class=" mb-3 md:mb-4 flex flex-row gap-16 align-items-center justify-center p-4 max-w-2xl rounded-lg items-center mx-auto">
-                         <div class="flex items-center gap-2 flex-row" >
-                             <div class="w-3 h-3 md:w-4 md:h-4 bg-gray-300 rounded-full flex-shrink-0"></div>
-                             <span class="text-xs md:text-sm text-gray-600">6 years</span>
-                         </div>
-                         <div class="flex items-center gap-2 flex-row" >
-                             <div class="w-3 h-3 md:w-4 md:h-4 bg-gray-300 rounded-full flex-shrink-0"></div>
-                             <span class="text-xs md:text-sm text-gray-600">boy Strategie & Kommunikation</span>
-                         </div>
-                         <div class="flex items-center gap-2 flex-row" >
-                             <div class="w-3 h-3 md:w-4 md:h-4 bg-gray-300 rounded-full flex-shrink-0"></div>
-                             <span class="text-xs md:text-sm text-gray-600">Kiel, Germany</span>
-                         </div>
+          <!-- Info Items -->
+          <div class="scale-95 md:scale-100 mb-6 md:mb-12 flex flex-row gap-2 items-center justify-center md:max-w-2xl rounded-lg mx-auto pb-2">
+              <div class="flex items-center gap-2 flex-row px-3 md:px-4 py-1.5 rounded-full border border-gray-300 flex-shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#6b7280" class="w-5 h-5 flex-shrink-0">
+                    <path d="M140-120q-24 0-42-18t-18-42v-480q0-24 18-42t42-18h180v-100q0-24 18-42t42-18h200q24 0 42 18t18 42v100h180q24 0 42 18t18 42v480q0 24-18 42t-42 18H140Zm240-600h200v-100H380v100Zm440 349H571v60H391v-60H140v191h680v-191Zm-369 0h60v-60h-60v60Zm-311-60h251v-60h180v60h249v-229H140v229Zm340 30Z"/>
+                  </svg>
+                  <span class="text-sm font-regular text-gray-800">6 years</span>
+              </div>
+              <div class="flex items-center gap-2 flex-row px-3  py-1.5 md:px-4 rounded-full border border-gray-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#6b7280" class="w-5 h-5 flex-shrink-0">
+                    <path d="M120-120v-555h165v-165h390v330h165v390H533v-165H427v165H120Zm60-60h105v-105H180v105Zm0-165h105v-105H180v105Zm0-165h105v-105H180v105Zm165 165h105v-105H345v105Zm0-165h105v-105H345v105Zm0-165h105v-105H345v105Zm165 330h105v-105H510v105Zm0-165h105v-105H510v105Zm0-165h105v-105H510v105Zm165 495h105v-105H675v105Zm0-165h105v-105H675v105Z"/>
+                  </svg>
+                  <a class="text-sm font-regular text-gray-800 hover:underline" href="https://www.its-a-boy.de/" target="">boy </a>
+              </div>
+              <div class="flex items-center gap-1 flex-row px-3 py-1.5 md:px-4 rounded-full border border-gray-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#6b7280" class="w-5 h-5 flex-shrink-0">
+                    <path d="M480.09-490q28.91 0 49.41-20.59 20.5-20.59 20.5-49.5t-20.59-49.41q-20.59-20.5-49.5-20.5t-49.41 20.59q-20.5 20.59-20.5 49.5t20.59 49.41q20.59 20.5 49.5 20.5ZM480-159q133-121 196.5-219.5T740-552q0-117.79-75.29-192.9Q589.42-820 480-820t-184.71 75.1Q220-669.79 220-552q0 75 65 173.5T480-159Zm0 79Q319-217 239.5-334.5T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 100-79.5 217.5T480-80Zm0-480Z"/>
+                  </svg>
+                  <span class="text-sm font-regular text-gray-800">Kiel, Germany</span>
+              </div>
 
-                     </div>
+          </div>
       
-      <p class="mt-8 mx-auto  lg:max-w-[1400px] text-[var(--ui-text-base)] text-center text-5xl 2xl:text-6xl">Ich glaube daran, dass Kreativität und Klarheit zusammengehören, um Orientierung zu schaffen, Emotionen zu wecken und Interaktion zu ermöglichen. <em class="not-italic">OCCAECAF</em></p>
+      <p class="mt-8 mx-auto  lg:max-w-[1400px] text-[var(--ui-text-base)] text-center text-3xl 2xl:text-5xl/snug">I'm a passionate about Transforming challenges into working solutions that create tangible value by combining strategic vision with user-centered design.</p>
     </section>
 
     <!-- Ordner Sektion -->
-    <section id="intro" class="container mx-auto py-[calc(var(--spacing-xl)*1.5)] 2xl:max-w-[1400px]">
-      <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-2 lg:gap-3">
+    <section id="folders" class="container mx-auto py-[calc(var(--spacing-xl)*1.5)] ">
+      <div class=" mt-12 grid grid-cols-2 md:grid-cols-4 gap-2 lg:gap-3 gap-y-8">
 
               <!-- Folder Card 1 - Graphic Design -->
               <div class="relative group perspective-1000">
@@ -339,15 +425,15 @@
                 </div>
                 
                 <!-- Folder Front -->
-                <div class="relative bg-gradient-to-br from-red-300 to-red-400 rounded-2xl p-6 flex flex-col min-h-[160px] transform transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] shadow-xl group-hover:scale-y-[0.97] group-hover:shadow-2xl origin-bottom">
+                <div class="relative bg-gradient-to-br from-red-300 to-red-400 rounded-2xl p-4 md:p-6 flex flex-col min-h-[130px] md:min-h-[160px] transform transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] shadow-xl group-hover:scale-y-[0.97] group-hover:shadow-2xl origin-bottom">
                   <div class="w-full flex justify-end">
-                    <div class="w-7 h-7 2xl:w-9 2xl:h-9 bg-white/40 backdrop-blur-sm rounded-md ml-6 border border-white/30 flex items-center justify-center">
-                      <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#111827" class="w-4 h-4 2xl:w-6 2xl:h-6"><path d="M40-40v-213h79v-454H40v-213h213v79h454v-79h213v213h-79v454h79v213H707v-79H253v79H40Zm213-139h454v-74h74v-454h-74v-74H253v74h-74v454h74v74Zm54-127 149-392h47l150 392h-51l-40-108H403l-40 108h-56Zm110-154h126l-60-166h-7l-59 166ZM100-767h93v-93h-93v93Zm667 0h93v-93h-93v93Zm0 667h93v-93h-93v93Zm-667 0h93v-93h-93v93Zm93-667Zm574 0Zm0 574Zm-574 0Z"/></svg>
+                    <div class="w-7 h-7 lg:w-9 lg:h-9 bg-white/40 backdrop-blur-sm rounded-md ml-6 border border-white/30 flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="##7F1E1D" class="w-4 h-4 2xl:w-6 2xl:h-6"><path d="M40-40v-213h79v-454H40v-213h213v79h454v-79h213v213h-79v454h79v213H707v-79H253v79H40Zm213-139h454v-74h74v-454h-74v-74H253v74h-74v454h74v74Zm54-127 149-392h47l150 392h-51l-40-108H403l-40 108h-56Zm110-154h126l-60-166h-7l-59 166ZM100-767h93v-93h-93v93Zm667 0h93v-93h-93v93Zm0 667h93v-93h-93v93Zm-667 0h93v-93h-93v93Zm93-667Zm574 0Zm0 574Zm-574 0Z"/></svg>
                     </div>
                   </div>
                   <div class="w-full mt-auto">
-                    <div class="text-sm font-medium uppercase tracking-wide text-gray-900 text-left">
-                      Graphic design
+                    <div class="text-sm md:text-base font-regular  tracking-wide text-red-900 text-left">
+                      Graphic Design
                     </div>
                   </div>
                 </div>
@@ -364,15 +450,15 @@
                 </div>
                 
                 <!-- Folder Front -->
-                <div class="relative bg-gradient-to-br from-yellow-300 to-yellow-400 rounded-2xl p-6 flex flex-col min-h-[160px] transform transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] shadow-xl group-hover:scale-y-[0.97] group-hover:shadow-2xl origin-bottom">
+                <div class="relative bg-gradient-to-br from-yellow-300 to-yellow-400 rounded-2xl p-4 md:p-6 flex flex-col min-h-[130px] md:min-h-[160px] transform transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] shadow-xl group-hover:scale-y-[0.97] group-hover:shadow-2xl origin-bottom">
                   <div class="w-full flex justify-end">
-                    <div class="w-7 h-7 bg-white/40 2xl:w-9 2xl:h-9 backdrop-blur-sm rounded-md ml-6 border border-white/30 flex items-center justify-center">
-                      <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#111827" class="w-4 h-4 2xl:w-6 2xl:h-6"><path d="M501-540ZM80-160v-60h421v60H80Zm100-120q-24 0-42-18t-18-42v-400q0-24 18-42t42-18h600q24 0 42 18t18 42H180v400h321v60H180Zm640 60v-400H621v400h199Zm-214 60q-18 0-31.5-13.5T561-205v-430q0-18 13.5-31.5T606-680h229q18 0 31.5 13.5T880-635v430q0 18-13.5 31.5T835-160H606Zm115-360q12 0 21-9t9-21q0-12-9-21t-21.48-9Q709-580 700-571t-9 21.48q0 11.52 9 20.52t21 9Zm0 100Z"/></svg>
+                    <div class="w-7 h-7 bg-white/40 lg:w-9 lg:h-9 backdrop-blur-sm rounded-md ml-6 border border-white/30 flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="##703F11" class="w-4 h-4 2xl:w-6 2xl:h-6"><path d="M501-540ZM80-160v-60h421v60H80Zm100-120q-24 0-42-18t-18-42v-400q0-24 18-42t42-18h600q24 0 42 18t18 42H180v400h321v60H180Zm640 60v-400H621v400h199Zm-214 60q-18 0-31.5-13.5T561-205v-430q0-18 13.5-31.5T606-680h229q18 0 31.5 13.5T880-635v430q0 18-13.5 31.5T835-160H606Zm115-360q12 0 21-9t9-21q0-12-9-21t-21.48-9Q709-580 700-571t-9 21.48q0 11.52 9 20.52t21 9Zm0 100Z"/></svg>
                     </div>
                   </div>
                   <div class="w-full mt-auto">
-                    <div class="text-sm font-medium uppercase tracking-wide text-gray-900 text-left">
-                      UI/UX design
+                    <div class="text-sm  md:text-base font-regular  tracking-wide text-yellow-900 text-left">
+                      UI/UX Design
                     </div>
                   </div>
                 </div>
@@ -389,15 +475,15 @@
                 </div>
                 
                 <!-- Folder Front -->
-                <div class="relative bg-gradient-to-br from-blue-400 to-blue-500 rounded-2xl  p-6 flex flex-col min-h-[160px] transform transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] shadow-xl group-hover:scale-y-[0.97] group-hover:shadow-2xl origin-bottom">
+                <div class="relative bg-gradient-to-br from-blue-400 to-blue-500 rounded-2xl  p-4 md:p-6 flex flex-col min-h-[130px] md:min-h-[160px] transform transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] shadow-xl group-hover:scale-y-[0.97] group-hover:shadow-2xl origin-bottom">
                   <div class="w-full flex justify-end">
-                    <div class="w-7 h-7 bg-white/40 2xl:w-9 2xl:h-9 backdrop-blur-sm rounded-md ml-6 border border-white/30 flex items-center justify-center">
-                      <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#ffffff" class="w-4 h-4 2xl:w-6 2xl:h-6"><path d="M354-80q-56 0-106-20.5T159-160q-38-38-58.5-87.5T80-354q0-80 41.5-146T232-598q20-42 53-75t77-55q32-71 97.5-111.5T607-880q56 0 105.5 20.5T800-800q38 39 59 88t21 105q0 84-38.5 146.5T728-362q-20 44-52.5 76.5T598-232q-32 71-97.5 111.5T354-80Zm0-60q45 0 86.5-19.5T508-211q-63 7-120.5-12.5T286-286q-44-43-63-101t-12-121q-33 26-52 67.5T140-354q0 45 16 84t46 68q30 29 68.5 45.5T354-140Zm126-127q45 0 86-19t69-52q-63 7-120-13.5T415-416q-44-45-64-102.5T339-639q-40 38-56 73.5T267-480q0 44 16 83t46 69q29 29 68 45t83 16Zm131-129q17 0 34.5-3.5T683-411q21-59 7-116.5T631-630q-42-42-105.5-57T408-683q-5 17-7.5 35t-2.5 41q0 42 16 81t46 70q30 32 69 46t82 14Zm143-54q34-29 50-67t16-90q0-43-16-81.5T758-757q-31-31-69.5-47T607-820q-49 0-89 16.5T446-752q63-7 122 13.5T673-673q46 45 67 102.5T754-450ZM609-608Z"/></svg>
+                    <div class="w-7 h-7 bg-white/40 lg:w-9 lg:h-9 backdrop-blur-sm rounded-md ml-6 border border-white/30 flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="##172554" class="w-4 h-4 2xl:w-6 2xl:h-6"><path d="M354-80q-56 0-106-20.5T159-160q-38-38-58.5-87.5T80-354q0-80 41.5-146T232-598q20-42 53-75t77-55q32-71 97.5-111.5T607-880q56 0 105.5 20.5T800-800q38 39 59 88t21 105q0 84-38.5 146.5T728-362q-20 44-52.5 76.5T598-232q-32 71-97.5 111.5T354-80Zm0-60q45 0 86.5-19.5T508-211q-63 7-120.5-12.5T286-286q-44-43-63-101t-12-121q-33 26-52 67.5T140-354q0 45 16 84t46 68q30 29 68.5 45.5T354-140Zm126-127q45 0 86-19t69-52q-63 7-120-13.5T415-416q-44-45-64-102.5T339-639q-40 38-56 73.5T267-480q0 44 16 83t46 69q29 29 68 45t83 16Zm131-129q17 0 34.5-3.5T683-411q21-59 7-116.5T631-630q-42-42-105.5-57T408-683q-5 17-7.5 35t-2.5 41q0 42 16 81t46 70q30 32 69 46t82 14Zm143-54q34-29 50-67t16-90q0-43-16-81.5T758-757q-31-31-69.5-47T607-820q-49 0-89 16.5T446-752q63-7 122 13.5T673-673q46 45 67 102.5T754-450ZM609-608Z"/></svg>
                     </div>
                   </div>
                   <div class="w-full mt-auto">
-                    <div class="text-sm font-medium uppercase tracking-wide text-white text-left">
-                      Motion design
+                    <div class="text-sm md:text-base font-regular  tracking-wide text-blue-950 text-left">
+                      Motion Design
                     </div>
                   </div>
                 </div>
@@ -414,14 +500,14 @@
                 </div>
                 
                 <!-- Folder Front -->
-                <div class="relative bg-gradient-to-br from-green-400 to-green-500 rounded-2xl p-6 flex flex-col min-h-[160px] transform transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] shadow-xl group-hover:scale-y-[0.97] group-hover:shadow-2xl origin-bottom">
+                <div class="relative bg-gradient-to-br from-green-400 to-green-500 rounded-2xl p-4 md:p-6 flex flex-col min-h-[130px] md:min-h-[160px] transform transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] shadow-xl group-hover:scale-y-[0.97] group-hover:shadow-2xl origin-bottom">
                   <div class="w-full flex justify-end">
-                    <div class="w-7 h-7 bg-white/40 2xl:w-9 2xl:h-9 backdrop-blur-sm rounded-md ml-6 border border-white/30 flex items-center justify-center">
-                      <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#ffffff" class="w-4 h-4 2xl:w-6 2xl:h-6"><path d="M454-602h345q-28-74-89-130.5T571-810L454-602Zm-93 83 174-299q-12-1-27-1.5t-28-.5q-72 0-132 26t-108 72l121 203ZM150-393h237L217-696q-38 45-57.5 100.5T140-480q0 21 2 44t8 43Zm240 242 120-207H162q28 74 88.5 130.5T390-151Zm90 11q72 0 132.5-26T720-238L600-441 425-142q13 1 27.5 1.5t27.5.5Zm264-124q34-42 55-99t21-117q0-22-2-44.5t-7-43.5H574l170 304ZM480-480Zm0 400q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-155.5t86-127Q252-817 325-848.5T480-880q83 0 155.5 31.5t127 86q54.5 54.5 86 127T880-480q0 82-31.5 155t-86 127.5q-54.5 54.5-127 86T480-80Z"/></svg>
+                    <div class="w-7 h-7 bg-white/40 lg:w-9 lg:h-9 backdrop-blur-sm rounded-md ml-6 border border-white/30 flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="##14532D" class="w-4 h-4 lg:w-5 lg:h-5"><path d="M454-602h345q-28-74-89-130.5T571-810L454-602Zm-93 83 174-299q-12-1-27-1.5t-28-.5q-72 0-132 26t-108 72l121 203ZM150-393h237L217-696q-38 45-57.5 100.5T140-480q0 21 2 44t8 43Zm240 242 120-207H162q28 74 88.5 130.5T390-151Zm90 11q72 0 132.5-26T720-238L600-441 425-142q13 1 27.5 1.5t27.5.5Zm264-124q34-42 55-99t21-117q0-22-2-44.5t-7-43.5H574l170 304ZM480-480Zm0 400q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-155.5t86-127Q252-817 325-848.5T480-880q83 0 155.5 31.5t127 86q54.5 54.5 86 127T880-480q0 82-31.5 155t-86 127.5q-54.5 54.5-127 86T480-80Z"/></svg>
                     </div>
                   </div>
                   <div class="w-full mt-auto">
-                    <div class="text-sm font-medium uppercase tracking-wide text-white text-left">
+                    <div class="text-sm md:text-base font-regular tracking-wide text-green-900 text-left">
                       Videography
                     </div>
                   </div>
@@ -432,11 +518,11 @@
 
 
  <!-- Projekte -->
-    <section id="projects" class="container mx-auto py-[var(--spacing-xl)] my-12 2xl:my-48">
-      <h2 class="Editorial-New text-4xl md:text-6xl 2xl:text-8xl mb-6 pb-2">PROJECT <span class="font-["Neue Bit",system-ui]">SHOWCASE</span></h2>
+    <section id="projects" class="container mx-auto pt-[var(--spacing-xl)] mt-12 2xl:mt-48">
+      <h2 class="Editorial-New text-5xl md:text-6xl 2xl:text-8xl mb-6 ">Project Showcase</h2>
 
           <!-- Filter row -->
-          <div id="project-filters" class="flex gap-2 mb-6 flex-wrap">
+          <div id="project-filters" class="flex gap-2 mb-0 md:mb-6 overflow-x-auto flex-nowrap md:flex-wrap py-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]" style="-webkit-overflow-scrolling: touch;">
               <button data-filter="all" class="filter-label">
                 <span>All</span>
               </button>
@@ -458,85 +544,85 @@
               </button>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 gap-3 mt-8">
+          <div class="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 gap-4 mt-4 md:mt-6">
               <!-- Card 1 -->
               <a href="hexabot.html" class="group block" id="card-1" data-type="uiux">
                   <div class="relative rounded overflow-hidden aspect-auto-16x9 bg-center bg-cover" style="background-image: url('assets/projects/hexa/hexa_Thumbnail.jpg')">
                       <div class="absolute top-3 right-3 flex h-fit flex-row-reverse">
-                          <span class="text-[10px] filter-label p-1.5 ">Designflows</span>
+                          <span class="text-[10px] uppercase px-2 py-1 bg-white/90 text-[var(--ui-text-dimmed)] rounded ">Designflows</span>
                       </div>
                   </div>
-                  <h4 class="mt-3 text-sm text-[var(--ui-text-base)]">The Digital Product Design Contest 2025</h4>
+                  <h4 class="mt-3 text-base text-[var(--ui-text-base)]">The Digital Product Design Contest 2025</h4>
               </a>
 
               <!-- Card 2 -->
-              <a href="where-we-at-web-app.html" class="group block" id="card-2" data-type="uiux">
+              <a href="wwa-web-app.html" class="group block" id="card-2" data-type="uiux">
                   <div class="relative rounded overflow-hidden min-h-[220px] aspect-auto-16x9 bg-center bg-cover" style="background-image: url('assets/projects/wwa-plattform/wwa_Thumbnail.jpg')">
                       <div class="absolute top-3 right-3 flex h-fit flex-row-reverse">
                           <span class="text-[10px] uppercase px-2 py-1 bg-white/90 text-[var(--ui-text-dimmed)] rounded">Music and culture</span>
                       </div>
                   </div>
-                  <div class="mt-3 text-sm text-[var(--ui-text-base)]">The Platform for Artists, Clubs, Events, and Community</div>
+                  <div class="mt-3 text-base text-[var(--ui-text-base)]">The Platform for Artists, Clubs, Events, and Community</div>
               </a>
 
               <!-- Card 3 -->
-              <a href="project-detail.html" class="group block" id="card-3" data-type="graphic">
+              <a href="where-we-at.html" class="group block" id="card-3" data-type="graphic">
                   <div class="relative rounded overflow-hidden min-h-[220px] aspect-auto-16x9 bg-center bg-cover" style="background-image: url('assets/projects/wwa/wwa_Thumbnail.jpg')">
                       <div class="absolute top-3  right-3 flex h-fit flex-row-reverse">
                           <span class="text-[10px] uppercase px-2 py-1 bg-white/90 text-[var(--ui-text-dimmed)] rounded">Music and culture</span>
                       </div>
                   </div>
-                  <div class="mt-3 text-sm text-[var(--ui-text-base)]">Where we at – Music Collective</div>
+                  <div class="mt-3 text-base text-[var(--ui-text-base)]">Where we at – Music Collective</div>
               </a>
 
               <!-- Card 4 -->
-              <a href="project-detail.html" class="group block" id="card-4" data-type="uiux">
+              <a href="nvv.html" class="group block" id="card-4" data-type="uiux">
                   <div class="relative rounded overflow-hidden min-h-[220px] aspect-auto-16x9 bg-center bg-cover" style="background-image: url('assets/projects/nvv/nvv_thumbnail.jpg')">
                       <div class="absolute top-3  right-3 flex h-fit flex-row-reverse">
                           <span class="text-[10px] uppercase px-2 py-1 bg-white/90 text-[var(--ui-text-dimmed)] rounded">public transport and lifestyle</span>
                       </div>
                   </div>
-                  <div class="mt-3 text-sm text-[var(--ui-text-base)]">Excursion Tips: Nature, Culture & More</div>
+                  <div class="mt-3 text-base text-[var(--ui-text-base)]">Excursion Tips: Nature, Culture & More</div>
               </a>
 
               <!-- Card 5 -->
-              <a href="project-detail.html" class="group block" id="card-5" data-type="graphic">
+              <a href="visual-composites.html" class="group block" id="card-5" data-type="graphic">
                   <div class="relative rounded overflow-hidden min-h-[220px] aspect-auto-16x9 bg-center bg-cover" style="background-image: url('assets/projects/grafik-Illus/ILLU_Thumbnail-1.jpg')">
                       <div class="absolute top-3  right-3 flex h-fit flex-row-reverse">
                           <span class="text-[10px] uppercase px-2 py-1 bg-white/90 text-[var(--ui-text-dimmed)] rounded">Marketing</span>
                       </div>
                   </div>
-                  <div class="mt-3 text-sm text-[var(--ui-text-base)]">Visual Composites – Services</div>
+                  <div class="mt-3 text-base text-[var(--ui-text-base)]">Visual Composites – Services</div>
               </a>
 
               <!-- Card 6 -->
-              <a href="project-detail.html" class="group block" id="card-6" data-type="video">
+              <a href="firespace.html" class="group block" id="card-6" data-type="video">
                   <div class="relative rounded overflow-hidden min-h-[220px] aspect-auto-16x9 bg-center bg-cover" style="background-image: url('assets/projects/firespace/firespace_thumbnail.png')">
                       <div class="absolute top-3  right-3 flex h-fit flex-row-reverse">
                           <span class="text-[10px] uppercase px-2 py-1 bg-white/90 text-[var(--ui-text-dimmed)] rounded">Music and culture</span>
                       </div>
                   </div>
-                  <div class="mt-3 text-sm text-[var(--ui-text-base)]">Firespace - Andere Seite der Welt Festival</div>
+                  <div class="mt-3 text-base text-[var(--ui-text-base)]">Firespace - Andere Seite der Welt Festival</div>
               </a>
 
               <!-- Card 7 -->
-              <a href="project-detail.html" class="group block" id="card-7" data-type="uiux">
+              <a href="digital-solutions.html" class="group block" id="card-7" data-type="uiux">
                   <div class="relative rounded overflow-hidden min-h-[220px] aspect-auto-16x9 bg-center bg-cover" style="background-image: url('assets/projects/ifbq/ifbq_Thumbnail.jpg')">
                       <div class="absolute top-3  right-3 flex h-fit flex-row-reverse">
                           <span class="text-[10px] uppercase px-2 py-1 bg-white/90 text-[var(--ui-text-dimmed)] rounded">Digitalization</span>
                       </div>
                   </div>
-                  <div class="mt-3 text-sm text-[var(--ui-text-base)]">Digital Solutions for School Quality</div>
+                  <div class="mt-3 text-base text-[var(--ui-text-base)]">Digital Solutions for School Quality</div>
               </a>
 
               <!-- Card 8 -->
-              <a href="project-detail.html" class="group block" id="card-8" data-type="graphic motion">
+              <a href="substreet.html" class="group block" id="card-8" data-type="graphic motion">
                   <div class="relative rounded overflow-hidden min-h-[220px] aspect-auto-16x9 bg-center bg-cover" style="background-image: url('assets/projects/substreet-c/sub_acc.jpg')">
                       <div class="absolute top-3    right-3 flex h-fit flex-row-reverse">
                           <span class="text-[10px] uppercase px-2 py-1 bg-white/90 text-[var(--ui-text-dimmed)] rounded">Music and culture</span>
                       </div>
                   </div>
-                  <div class="mt-3 text-sm text-[var(--ui-text-base)]">Event Kampagne for Local Music Collective</div>
+                  <div class="mt-3 text-base text-[var(--ui-text-base)]">Event Kampagne for Local Music Collective</div>
               </a>
           </div>
     </section>
@@ -544,30 +630,37 @@
   </main>
 
   <!-- Contact Section -->
-  <section id="contact" class="container mx-auto py-[calc(var(--spacing-xl)*1.5)]">
+  <section id="contact" class="container mx-auto py-[calc(var(--spacing-xl)*1.5)] mt-12 2xl:mt-48">
     <div class="text-center">
-      <h2 class="Editorial-New text-4xl md:text-6xl 2xl:text-8xl mb-6">CONTACT</h2>
-      <p class="text-lg md:text-xl text-gray-600 mb-8">Ready to work together?</p>
+      <h2 class="Editorial-New text-5xl md:text-6xl 2xl:text-8xl mb-6">Lets talk!</h2>
+
+                  <button onclick="copyEmail(this)" id="email-copy-btn" class="inline-flex flex-row items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white border border-gray-200 shadow-lg hover:scale-105 transition">
+                    <div class="flex items-center gap-3">
+                      <svg id="email-icon-copy" class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                      </svg>
+                     <svg id="email-icon-check" class="w-5 h-5 hidden text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                     </svg>
+                    </div>
+
+                      <div class="flex items-start flex-col">
+                      <span id="email-text" class="text-sm font-medium text-gray-900">Email</span>
+                      <span class="text-xs text-gray-400">moin@jonahzorn.de</span>
+                    </div>
+                  </button>
     </div>
   </section>
 
-  <footer class="container mx-auto py-[var(--spacing-xl)]">
-    <div class="mb-8 md:mb-16 gap-0">
-      <a href="mailto:moin@jonahzorn.de" class="text-3xl md:text-4xl underline font-medium hover:text-gray-700 Editorial-New">Get in touch! </a>
-      <p class="text-md md:text-xl text-gray-400 md:mt-1">Happy to hear from you!</p>
-    </div>
-    
-    <a href="mailto:moin@jonahzorn.de" class="hidden md:block">
-      <img src="assets/mailadresse.png" alt="Mailadress" class="inline-block h-auto w-full mr-2 mt-4 mb-12">
-    </a>
+  <footer class="container mx-auto pt-[var(--spacing-xl)] mb-8 ">
 
     <div class="flex items-start md:items-end gap-8 flex-col md:flex-row justify-between">
       
       <div class="text-left">
         <ul class="space-y-2 md:space-y-1">
-            <li><a href="#" class="text-md md:text-xl font-medium  hover:underline ">LinkedIn</a></li>
-            <li><a href="#" class="text-md md:text-xl font-medium hover:underline">Instagram</a></li>
-            <li><a href="#" class="text-md md:text-xl font-medium hover:underline">Spotify</a></li>
+            <li><a href="https://www.linkedin.com/in/jonah-zorn-9b029122b/" class="text-md md:text-xl font-medium  hover:underline ">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/_kuri0s/" class="text-md md:text-xl font-medium hover:underline">Instagram</a></li>
+            <li><a href="https://open.spotify.com/playlist/0SRhG8VZ6hMiveqlXm59yJ?si=7ed0e85e2f304f49" class="text-md md:text-xl font-medium hover:underline">Spotify</a></li>
         </ul>
       </div>
 

@@ -115,50 +115,125 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 1. INTERSECTION OBSERVER - Auto Active States
-  const navObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const sectionId = entry.target.getAttribute('id');
-        const activeLink = document.querySelector(`.nav-item[href="#${sectionId}"]`);
-        
-        if (activeLink) {
-          // Remove active from all
-          navItems.forEach(item => item.classList.remove('active'));
-          // Add active to current
-          activeLink.classList.add('active');
-          console.log(`✅ Active: ${sectionId}`);
+  // track if a click initiated a manual activation (avoid bottom-handler overriding)
+  let forceContactActive = false;
+
+  // Simplified nav activation: choose the section whose center is closest to the viewport center
+  // This avoids alternating activations from multiple handlers and IntersectionObserver quirks.
+  let ticking = false;
+  let lastManualActivation = 0; // timestamp to avoid immediate override after a click
+  const isDetailPage = !!document.querySelector('.project-images');
+  let wasAtPageEnd = false; // track previous frame's page-end state
+
+  function updateActiveFromScroll() {
+    // if a user recently clicked a nav link, skip auto-updates briefly
+    if (Date.now() - lastManualActivation < 600) {
+      ticking = false;
+      return;
+    }
+
+    const viewportCenter = window.innerHeight / 2;
+    let closest = null;
+    let minDist = Infinity;
+
+    sections.forEach(section => {
+      const rect = section.getBoundingClientRect();
+      // skip sections not visible at all
+      if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+      const sectionCenter = rect.top + rect.height / 2;
+      const dist = Math.abs(sectionCenter - viewportCenter);
+      if (dist < minDist) {
+        minDist = dist;
+        closest = section;
+      }
+    });
+
+    // if at bottom of page, prefer `contact` explicitly
+    const scrollBottom = window.innerHeight + window.scrollY;
+    const docHeight = document.documentElement.scrollHeight;
+    const atPageEnd = scrollBottom >= docHeight - 30;
+
+    // If we *were* at the page end and now moved away, force a revert to the previous
+    // section (so CONTACT doesn't 'stick' when the user scrolls up a little).
+    if (wasAtPageEnd && !atPageEnd) {
+      const sectionsArr = Array.from(sections);
+      const contactIndex = sectionsArr.findIndex(s => s.id === 'contact');
+      if (contactIndex > 0) {
+        closest = sectionsArr[contactIndex - 1];
+      }
+    } else if (atPageEnd) {
+      closest = document.getElementById('contact');
+    }
+
+    // If contact was chosen but we're NOT at the page end, prefer the previous visible section
+    // (this avoids 'contact' sticking as active while scrolling up away from the footer)
+    if (closest && closest.id === 'contact' && !atPageEnd) {
+      // find index of contact in sections NodeList
+      const sectionsArr = Array.from(sections);
+      const contactIndex = sectionsArr.findIndex(s => s.id === 'contact');
+      if (contactIndex > 0) {
+        // search backwards for the first visible section before contact
+        for (let i = contactIndex - 1; i >= 0; i--) {
+          const s = sectionsArr[i];
+          const r = s.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < window.innerHeight) {
+            closest = s;
+            break;
+          }
         }
       }
-    });
-  }, {
-    root: null,
-    rootMargin: '-20% 0px -60% 0px',
-    threshold: 0
+    }
+
+    // remember page-end state for next frame
+    wasAtPageEnd = atPageEnd;
+
+    if (closest) {
+      const id = closest.getAttribute('id');
+      const activeLink = document.querySelector(`.nav-item[href="#${id}"]`);
+      if (activeLink) {
+        navItems.forEach(i => i.classList.remove('active'));
+        activeLink.classList.add('active');
+      }
+    }
+
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(updateActiveFromScroll);
+      ticking = true;
+    }
   });
 
-  // Observe all sections
-  sections.forEach(section => {
-    navObserver.observe(section);
-    console.log(`👀 Observing: ${section.id}`);
-  });
-
-  // 2. SMOOTH SCROLL ON CLICK
+  // SMOOTH SCROLL ON CLICK — set active immediately and mark manual activation
   navItems.forEach(item => {
     item.addEventListener('click', (e) => {
+      const targetHref = item.getAttribute('href') || '';
+
+      // If this is a cross-page link (e.g. "index.html#home"),
+      // let the browser navigate normally instead of intercepting.
+      if (!targetHref.startsWith('#')) {
+        lastManualActivation = Date.now();
+        navItems.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        return; // allow default navigation
+      }
+
+      // same-page anchor: handle smooth scroll
       e.preventDefault();
+      lastManualActivation = Date.now();
+
+      navItems.forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+
       const targetId = item.getAttribute('href');
       const targetSection = document.querySelector(targetId);
-      
       if (targetSection) {
-        targetSection.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-        console.log(`🎯 Scrolling to: ${targetId}`);
+        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
   });
-
   // 3. NAVIGATION HIDE/SHOW ON SCROLL - DISABLED FOR NOW
   /*
   let lastScrollY = window.scrollY;
@@ -200,7 +275,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const homeLink = document.querySelector('.nav-item[href="#home"]');
   if (homeLink) {
     homeLink.classList.add('active');
-    console.log('🏠 Initial active: HOME');
   }
   
   console.log('✅ Navigation System Ready!');
@@ -240,8 +314,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, observerOptions);
 
-  // Observe all main sections for entrance animations
-  const animSections = document.querySelectorAll('main section');
+  // Observe all main sections for entrance animations, but skip project images
+  const animSections = document.querySelectorAll('main section:not(.project-images)');
   animSections.forEach(section => {
     section.style.opacity = '0';
     animObserver.observe(section);
@@ -280,30 +354,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   })();
 
-  // Card hover effect: grayscale other cards when hovering one
-  (function() {
-    const projectCards = document.querySelectorAll('.group[data-type]');
-    if (!projectCards.length) return;
 
-    projectCards.forEach(card => {
-      card.addEventListener('mouseenter', () => {
-        // Add grayscale to all other cards
-        projectCards.forEach(otherCard => {
-          if (otherCard !== card && !otherCard.classList.contains('hidden')) {
-            otherCard.classList.add('grayscale');
-          }
-        });
-      });
-
-      card.addEventListener('mouseleave', () => {
-        // Remove grayscale from all cards
-        projectCards.forEach(otherCard => {
-          otherCard.classList.remove('grayscale');
-        });
-      });
-    });
-  })();
 });
+
+// NOTE: project images are intentionally left visible by default — no JS-driven fade.
 
 // CSS Animations
 const style = document.createElement('style');
@@ -363,6 +417,14 @@ const themeManager = {
 // Initialize theme
 themeManager.init();
 
+// Store default labels for any email-text spans so we can restore them after copying
+document.addEventListener('DOMContentLoaded', () => {
+  const elems = document.querySelectorAll('[id="email-text"]');
+  elems.forEach(el => {
+    if (!el.dataset.default) el.dataset.default = el.textContent;
+  });
+});
+
 // Image Slider for Widget Photo
 document.addEventListener('DOMContentLoaded', () => {
   const slider = document.getElementById('photo-slider');
@@ -394,34 +456,31 @@ document.addEventListener('DOMContentLoaded', () => {
   // Track configuration - add your tracks here
   const tracks = [
     {
-      title: 'Black Classical Music',
+      title: 'Portrait of Tracy (Live From Malibu)',
       artist: 'Yussef Dayes',
-      cover: 'assets/images/image-01.jpg',
-      src: 'assets/audio/track1.mp3'
+      cover: 'assets/audio/cover-yd-experience.png',
+      src: 'assets/audio/Portrait_of_Tracy_Live_.mp3'
     },
     {
-      title: 'Humility',
-      artist: 'Gorillaz',
-      cover: 'assets/images/image-02.jpg',
-      src: 'assets/audio/track2.mp3'
+      title: 'Pon Pón',
+      artist: 'Khruangbin',
+      cover: 'assets/audio/cover-pon-pon.png',
+      src: 'assets/audio/Pon_Pon.mp3'
     },
     {
-      title: 'Little Dark Age',
-      artist: 'MGMT',
-      cover: 'assets/images/image-03.jpg',
-      src: 'assets/audio/track3.mp3'
+      title: 'Rust (feat. Tom Misch)',
+      artist: 'Yusssef Dayes',
+      cover: 'assets/audio/cover-tom.png',
+      src: 'assets/audio/Rust_yd-tm.mp3'
     },
-    {
-      title: 'Redbone',
-      artist: 'Childish Gambino',
-      cover: 'assets/images/image-04.jpg',
-      src: 'assets/audio/track4.mp3'
-    }
   ];
 
   let currentTrack = 0;
   let isPlaying = false;
-  let isMuted = true; // Default muted
+  let isMuted = false; // actual audio muted state (false -> play with sound)
+  // visual state for the mute icon (true shows the muted glyph).
+  // Start false so the active/unmuted icon is visible by default (audio will play when started).
+  let visualMuted = false;
 
   // DOM Elements
   const playerCover = document.getElementById('player-cover');
@@ -452,8 +511,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateMuteIcon() {
-    iconMuted.classList.toggle('hidden', !isMuted);
-    iconUnmuted.classList.toggle('hidden', isMuted);
+    iconMuted.classList.toggle('hidden', !visualMuted);
+    iconUnmuted.classList.toggle('hidden', visualMuted);
   }
 
   // Play/Pause
@@ -489,6 +548,8 @@ document.addEventListener('DOMContentLoaded', () => {
   btnMute.addEventListener('click', () => {
     isMuted = !isMuted;
     audio.muted = isMuted;
+    // After a user toggles, visual state should reflect the real mute state
+    visualMuted = isMuted;
     updateMuteIcon();
   });
 
@@ -501,6 +562,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initial load
   loadTrack(0);
+  // Ensure the icon shows unmuted (active) visually at first
+  visualMuted = false;
   updateMuteIcon();
 });
 
@@ -514,6 +577,7 @@ if (profileCardWrapper) {
     // Prevent link clicks from toggling
     if (e.target.closest('a')) return;
     
+    e.stopPropagation();
     profileCardWrapper.classList.toggle('open');
   });
   
@@ -525,7 +589,161 @@ if (profileCardWrapper) {
   });
 }
 
+// Copy Email Function with fallback for non-HTTPS environments
+function copyEmail(btn) {
+  const email = 'moin@jonahzorn.de';
+  // If no button element is passed, perform a silent copy (no per-button UI updates).
+  if (!btn) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).catch(() => fallbackCopyEmail(email, () => {}));
+    } else {
+      fallbackCopyEmail(email, () => {});
+    }
+    return;
+  }
+
+  // Determine the button context. Prefer the passed element.
+  let container = btn;
+  // Decide the copied-label per context: dropdown wants English 'Mail coped', footer keeps German 'Email kopiert'
+  let copiedLabel = 'Email copied';
+  if (container && container.classList && container.classList.contains('dropdown-item')) {
+    copiedLabel = 'Email copied';
+  }
+  // Only apply the green border/ring for the footer button — not for the dropdown
+  const applyBorder = !(container && container.classList && container.classList.contains('dropdown-item'));
+
+  const emailText = container.querySelector('#email-text');
+  const iconCopy = container.querySelector('#email-icon-copy');
+  const iconCheck = container.querySelector('#email-icon-check');
+
+  // Save original border color to restore later
+  const originalBorderColor = container.style.borderColor || '';
+
+  const updateUI = () => {
+    if (emailText) emailText.textContent = copiedLabel;
+    if (iconCopy) iconCopy.classList.add('hidden');
+    if (iconCheck) {
+      iconCheck.classList.remove('hidden');
+      iconCheck.style.color = '#059669'; // green-600
+    }
+
+    // visually mark button (green border) — only for footer
+    if (applyBorder) {
+      container.style.borderColor = '#10b981';
+      container.classList.add('ring', 'ring-green-200');
+    }
+
+    // Reset after 2 seconds
+    setTimeout(() => {
+      if (emailText) emailText.textContent = emailText.dataset?.default || 'Email';
+      if (iconCheck) {
+        iconCheck.classList.add('hidden');
+        iconCheck.style.color = '';
+      }
+      if (iconCopy) iconCopy.classList.remove('hidden');
+      if (applyBorder) {
+        container.style.borderColor = originalBorderColor;
+        container.classList.remove('ring', 'ring-green-200');
+      }
+    }, 2000);
+  };
+
+  // Try modern Clipboard API first (works on HTTPS and localhost)
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(email)
+      .then(() => updateUI())
+      .catch(err => {
+        console.warn('Clipboard API failed, using fallback:', err);
+        fallbackCopyEmail(email, updateUI);
+      });
+  } else {
+    // Fallback for HTTP or older browsers
+    fallbackCopyEmail(email, updateUI);
+  }
+}
+
+// Fallback copy method that works without HTTPS
+function fallbackCopyEmail(text, callback) {
+  const textArea = document.createElement('textarea');
+  textArea.value = text;
+  textArea.style.position = 'fixed';
+  textArea.style.top = '0';
+  textArea.style.left = '0';
+  textArea.style.width = '2em';
+  textArea.style.height = '2em';
+  textArea.style.padding = '0';
+  textArea.style.border = 'none';
+  textArea.style.outline = 'none';
+  textArea.style.boxShadow = 'none';
+  textArea.style.background = 'transparent';
+  textArea.style.opacity = '0';
+  
+  document.body.appendChild(textArea);
+  textArea.focus();
+  textArea.select();
+  
+  try {
+    const successful = document.execCommand('copy');
+    if (successful) {
+      callback();
+    } else {
+      console.error('Fallback copy failed');
+    }
+  } catch (err) {
+    console.error('Fallback copy error:', err);
+  }
+  
+  document.body.removeChild(textArea);
+}
+
+// ===== DRAG AND DROP FOR PROJECT CARDS =====
+(function() {
+  const container = document.getElementById('project-cards-container');
+  if (!container) return;
+
+  let draggedElement = null;
+
+  container.addEventListener('dragstart', (e) => {
+    if (e.target.classList.contains('project-card')) {
+      draggedElement = e.target;
+      e.target.style.opacity = '0.4';
+    }
+  });
+
+  container.addEventListener('dragend', (e) => {
+    if (e.target.classList.contains('project-card')) {
+      e.target.style.opacity = '1';
+    }
+  });
+
+  container.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    const afterElement = getDragAfterElement(container, e.clientY);
+    if (afterElement == null) {
+      container.appendChild(draggedElement);
+    } else {
+      container.insertBefore(draggedElement, afterElement);
+    }
+  });
+
+  function getDragAfterElement(container, y) {
+    const draggableElements = [...container.querySelectorAll('.project-card:not(.dragging)')];
+
+    return draggableElements.reduce((closest, child) => {
+      const box = child.getBoundingClientRect();
+      const offset = y - box.top - box.height / 2;
+
+      if (offset < 0 && offset > closest.offset) {
+        return { offset: offset, element: child };
+      } else {
+        return closest;
+      }
+    }, { offset: Number.NEGATIVE_INFINITY }).element;
+  }
+})();
+
 // Export functions for global use
 window.handleClick = handleClick;
 window.handleSubmit = handleSubmit;
 window.themeManager = themeManager;
+window.copyEmail = copyEmail;
